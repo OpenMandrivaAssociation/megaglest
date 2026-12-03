@@ -88,10 +88,14 @@ within the game at no cost.
 %autosetup -p1
 
 sed -i -e 's/-O3//g' `find . -name CMakeLists.txt`
+# The packaged wx-config leaves EGREP unsubstituted, so config matching fails.
+wxfix=$PWD/wx-config.fixed
+sed 's|@EGREP@|grep -E|' /usr/bin/wx-config > "$wxfix"
+chmod 755 "$wxfix"
 %cmake									\
 	-DMEGAGLEST_BIN_INSTALL_PATH=games/				\
 	-DMEGAGLEST_DATA_INSTALL_PATH=share/games/%{name}/		\
-	-DwxWidgets_CONFIG_EXECUTABLE=%{_bindir}/wx-config		\
+	-DwxWidgets_CONFIG_EXECUTABLE=$wxfix				\
 	-G Ninja
 
 
