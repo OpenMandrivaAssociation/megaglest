@@ -91,6 +91,7 @@ sed -i -e 's/-O3//g' `find . -name CMakeLists.txt`
 %cmake									\
 	-DMEGAGLEST_BIN_INSTALL_PATH=games/				\
 	-DMEGAGLEST_DATA_INSTALL_PATH=share/games/%{name}/		\
+	-DwxWidgets_CONFIG_EXECUTABLE=%{_bindir}/wx-config		\
 	-G Ninja
 
 
